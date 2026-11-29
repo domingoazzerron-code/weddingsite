@@ -21,6 +21,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a
  const pv=$("pv");document.querySelectorAll(".pvopen").forEach(b=>b.addEventListener("click",()=>pv.showModal()));
  $("pvc").onclick=()=>pv.close();pv.addEventListener("click",e=>{if(e.target===pv)pv.close()})})();
 
+/* Hero social links: use the addresses from config.js, and hide any that are empty */
+document.querySelectorAll(".s-links a[data-k]").forEach(a=>{const v=CFG[a.dataset.k];if(v)a.href=v;else a.hidden=true});
+
 if(CFG.clients.length){$("cl").innerHTML=CFG.clients.map(c=>{const i=c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy" decoding="async">`:esc(c.name);return `<li>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${i}</a>`:i}</li>`}).join("");$("clients").hidden=false}
 /* Films: [YouTube ID, title, type, optional details such as "4:12 · Cinematic"] */
 const FILMS=(window.SITE_RECENT||window.SITE_FILMS||[]).map(([v,title,type,meta])=>({v,title,type,meta:meta||""}));
