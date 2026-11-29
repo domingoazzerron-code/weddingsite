@@ -359,7 +359,7 @@ dialog{max-height:92dvh;overflow:auto}
 .film .reel.on{opacity:1}
 .film.mini span.cap{font-size:.9375rem;padding:2rem .7rem .6rem}
 .about{background:var(--card);color:var(--ink)}
-:root[data-theme="dark"]:where(:not([data-palette])) .about{--bg:#0D0D0D;--ink:#F5F5F3;--muted:#B8B8B4;--card:#181818;--accent:#E0E0DD;--line:#2F2F2F;--brass:#A1A19D;--sand:#D2D2CE;--taupe:#A1A19D;--sage:#DCDCD8;--blush:#E0E0DD;--glow-a:14%;background:var(--bg)}
+:root[data-theme="dark"] .about{--bg:#0D0D0D;--ink:#F5F5F3;--muted:#B8B8B4;--card:#181818;--accent:#E0E0DD;--line:#2F2F2F;--brass:#A1A19D;--sand:#D2D2CE;--taupe:#A1A19D;--sage:#DCDCD8;--blush:#E0E0DD;--glow-a:14%;background:var(--bg)}
 .about .abt-lead{color:var(--ink)}
 .abt>p.eyebrow{margin:0 0 1rem;color:var(--accent);line-height:1.2}
 .feat h3{border-top:2px solid var(--brass);padding-top:.9rem}

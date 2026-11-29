@@ -63,19 +63,6 @@
 .sb-snd[aria-pressed="false"] .off{display:block}
 .sb :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* ---------- color theme picker (all colors come from themes.css) ---------- */
-.sb-pal-btn[aria-expanded="true"]{background:var(--card);border-color:var(--accent)}
-.sb-pal{position:absolute;z-index:5;left:10px;right:10px;bottom:76px;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 24px 48px -16px rgba(var(--shadow-rgb,17,17,17),.45)}
-.sb-pal[hidden]{display:none}
-.sb-pal p{margin:0 0 10px;padding:0 2px;font:600 .82rem/1.2 var(--f-body)}
-.pal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pal-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:9px;min-height:78px;padding:10px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:600 .75rem/1.25 var(--f-body);text-align:left;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease)}
-.pal-card:hover{background:var(--card)}
-.pal-card[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--card)}
-.pal-dots{display:flex;gap:4px}
-.pal-dots i{width:16px;height:16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--d1)}
-.pal-dots i:nth-child(2){background:var(--d2)}
-.pal-dots i:nth-child(3){background:var(--d3)}
 
 /* ---------- wide screens: floating sidebar ---------- */
 @media(min-width:1024px){
@@ -105,7 +92,6 @@ html[data-sb="collapsed"] .sb-lbl{padding-left:0}
 html[data-sb="collapsed"] .sb-lbl span{max-width:0;opacity:0}
 html[data-sb="collapsed"] .sb-lbl::after{opacity:1}
 html[data-sb="collapsed"] .sb-ft{flex-direction:column}
-html[data-sb="collapsed"] .sb-pal{left:calc(100% + 14px);right:auto;bottom:0;width:248px}
 
 .sb-tip{position:fixed;z-index:60;display:block;padding:7px 11px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 .8125rem/1 var(--f-body);white-space:nowrap;pointer-events:none;opacity:0;translate:-4px 0;transition:opacity .18s var(--ease),translate .18s var(--ease);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .sb-tip.on{opacity:1;translate:0 0}

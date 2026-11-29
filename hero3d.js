@@ -39,22 +39,17 @@
         small = innerWidth < 720,
         dprCap = small ? 1.75 : 2, acc = 0, frames = 0;
 
-    /* ---- colors: Classic uses the values below; other palettes override them in themes.css ---- */
-    var CLASSIC = { "ring-a": "#c9c9c9", "ring-b": "#ececec", spark: "#ffffff",
+    /* ---- ring, spark and studio-light colors (black and white) ---- */
+    var COLORS = { "ring-a": "#c9c9c9", "ring-b": "#ececec", spark: "#ffffff",
       "env-1": "#0a0a0a", "env-2": "#2b2b2b", "env-3": "#8c8c8c", "env-4": "#f2f2f2",
       "box-1": "#f5f5f5", "box-2": "#dcdcdc", "box-3": "#ffffff", "box-4": "#e8e8e8" },
         sparkRGB = "235,235,235", envRT = null;
-    function themed() { return root.hasAttribute("data-palette"); }
-    function pick(name) {
-      var v = themed() ? getComputedStyle(root).getPropertyValue("--" + name).trim() : "";
-      return v || CLASSIC[name];
-    }
-    /* palette ring colors are converted so the metal renders close to the swatch; Classic is left as it was */
-    function metal(name) { var c = new THREE.Color(pick(name)); if (themed()) c.convertSRGBToLinear(); return c; }
+    function pick(name) { return COLORS[name]; }
+    function metal(name) { return new THREE.Color(pick(name)); }
     function sparkMap() {
       var c = document.createElement("canvas"); c.width = c.height = 64;
       var x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32),
-          rgb = themed() ? "255,255,255" : sparkRGB;
+          rgb = sparkRGB;
       gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.25, "rgba(" + rgb + ",.7)"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
       return new THREE.CanvasTexture(c);
@@ -102,7 +97,7 @@
       scene.environment = envRT.texture;
       if (old) old.dispose();
       pm.dispose();
-      /* free the temporary studio meshes (this runs again on each palette change) */
+      /* free the temporary studio meshes (this runs again when the light/dark mode changes) */
       env.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
     }
 
@@ -140,7 +135,6 @@
       scene.add(sparks);
 
       layout(); update(0, 0); R.render(scene, cam);   /* warm up shaders before the clock starts */
-      document.addEventListener("palettechange", recolor);
       stage.classList.add("gl-on");
       t0 = performance.now(); last = t0;
 
