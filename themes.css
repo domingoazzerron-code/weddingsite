@@ -117,7 +117,7 @@
 :root[data-palette][data-theme="dark"] .bp-opt:has(.bp-in:checked){background:color-mix(in srgb,var(--accent) 8%,var(--card))}
 
 /* ---------- swatch dots in the sidebar picker ---------- */
-.pal-card[data-pal="classic"]{--d1:#FBF6F3;--d2:#B7A495;--d3:#EFC7C2}
+.pal-card[data-pal="classic"]{--d1:#F5F5F3;--d2:#A1A19D;--d3:#E0E0DD}
 .pal-card[data-pal="sage"]{--d1:#9CAF88;--d2:#F7F5EF;--d3:#E8412C}
 .pal-card[data-pal="cocoa"]{--d1:#382418;--d2:#F2E8DA;--d3:#8EC5FF}
 .pal-card[data-pal="graphite"]{--d1:#2B2D31;--d2:#D9DADC;--d3:#FFC93C}

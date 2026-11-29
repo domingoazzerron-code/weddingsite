@@ -40,10 +40,10 @@
         dprCap = small ? 1.75 : 2, acc = 0, frames = 0;
 
     /* ---- colors: Classic uses the values below; other palettes override them in themes.css ---- */
-    var CLASSIC = { "ring-a": "#e7b4a2", "ring-b": "#efd2b4", spark: "#f4cfc6",
-      "env-1": "#0d0908", "env-2": "#3d2b27", "env-3": "#a7766b", "env-4": "#f3d3c8",
-      "box-1": "#fff3e8", "box-2": "#ffd9cf", "box-3": "#ffffff", "box-4": "#ffe4d6" },
-        sparkRGB = "255,225,215", envRT = null;
+    var CLASSIC = { "ring-a": "#c9c9c9", "ring-b": "#ececec", spark: "#ffffff",
+      "env-1": "#0a0a0a", "env-2": "#2b2b2b", "env-3": "#8c8c8c", "env-4": "#f2f2f2",
+      "box-1": "#f5f5f5", "box-2": "#dcdcdc", "box-3": "#ffffff", "box-4": "#e8e8e8" },
+        sparkRGB = "235,235,235", envRT = null;
     function themed() { return root.hasAttribute("data-palette"); }
     function pick(name) {
       var v = themed() ? getComputedStyle(root).getPropertyValue("--" + name).trim() : "";
