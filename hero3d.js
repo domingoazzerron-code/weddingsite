@@ -215,7 +215,8 @@
 
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      if (!vis || document.hidden) { last = now; return; }
+      /* the rings are dark in both modes, so they rest while the light/dark circle plays */
+      if (!vis || document.hidden || root.classList.contains("vt-theme")) { last = now; return; }
       try {
         var raw = now - last, d0 = Math.min(.05, raw / 1000 || .016);
         sdt += (d0 - sdt) * .25; var dt = sdt;

@@ -50,6 +50,8 @@ button.top{view-transition-name:fab-top}
 :root.vt-theme .wa-fab,
 :root.vt-theme button.top,
 :root.vt-theme .sb{view-transition-name:none}
+/* colors snap while the circle grows, so the reveal is the only motion */
+:root.vt-theme *,:root.vt-theme *::before,:root.vt-theme *::after{transition:none!important}
 :root.vt-theme::view-transition-group(root){animation:none}
 :root.vt-theme::view-transition-old(root),
 :root.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
