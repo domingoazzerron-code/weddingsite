@@ -1,0 +1,46 @@
+/* ===== Welcome tour (tour.js) =====
+   Uses the site's color tokens, so light, dark and every palette work. All classes start with tr-. */
+dialog.tr{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:transparent;color:var(--ink);overflow:hidden;touch-action:none}
+dialog.tr[open]{animation:none;transform:none;opacity:1;box-shadow:none;border-radius:0}
+dialog.tr::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}   /* keep the page sharp behind the tour */
+
+/* highlight around the current stop; everything else is gently dimmed */
+.tr-spot{position:fixed;left:50%;top:50%;width:0;height:0;border:2px solid var(--blush);pointer-events:none;opacity:0;
+  box-shadow:0 0 0 200vmax rgba(18,12,10,.5),0 0 24px 2px rgba(239,199,194,.55);
+  transition:opacity .35s var(--ease),left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease)}
+.tr-spot.on{opacity:1}
+
+/* the note */
+.tr-card{position:fixed;left:12px;top:12px;box-sizing:border-box;width:min(20.5rem,calc(100% - 24px));padding:1.1rem 1.15rem .9rem;
+  background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -18px rgba(0,0,0,.45);
+  opacity:0;translate:0 10px;pointer-events:none;outline:0;transition:opacity .3s var(--ease),translate .4s var(--ease)}
+.tr-card.on{opacity:1;translate:none;pointer-events:auto}
+.tr-card p{margin:0;padding:0;max-width:none}
+.tr-card .tr-title{font:500 1.3rem/1.2 var(--f-display);letter-spacing:-.01em;color:var(--ink)}
+.tr-card .tr-text{margin-top:.35rem;font-size:.9375rem;line-height:1.55;color:var(--muted)}
+.tr-card.tr-hello .tr-title{font-size:1.7rem}
+.tr-card.tr-hello .tr-text{font-size:1.0625rem}
+.tr-row{display:flex;align-items:center;gap:.45rem;margin-top:.9rem}
+.tr-row button{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font:600 .875rem/1 var(--f-body);cursor:pointer}
+.tr-row button[hidden]{display:none}
+.tr-row .tr-skip{border-color:transparent;padding:0 .5rem;margin-left:-.5rem;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:.25em}
+.tr-count{margin-right:auto;padding-left:.25rem;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tr-row .tr-next{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tr button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Marcus's cursor: its tip sits exactly on the point it is given */
+.tr-cur{position:fixed;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;opacity:0;
+  transition:transform .8s cubic-bezier(.45,.05,.2,1),opacity .3s}
+.tr-cur.on{opacity:1}
+.tr-cur svg{position:absolute;left:-4px;top:-3px;width:34px;height:34px;max-width:none;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.tr-cur path{fill:#fff;stroke:#3A3029;stroke-width:1.5;stroke-linejoin:round}
+.tr-cur span{position:absolute;left:22px;top:28px;padding:.35rem .65rem;border-radius:4px 999px 999px 999px;background:var(--blush);color:#3A3029;
+  font:600 .75rem/1 var(--f-body);white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.tr-ripple{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid var(--blush);box-shadow:0 0 0 1px #3A3029;opacity:0}
+.tr-cur.tap .tr-ripple{animation:tr-tap .38s ease-out}
+.tr-cur.tap svg{scale:.85}
+@keyframes tr-tap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.25)}}
+
+@media(prefers-reduced-motion:reduce){.tr-spot,.tr-card,.tr-cur{transition:none}.tr-cur.tap .tr-ripple{animation:none}}
