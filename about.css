@@ -96,3 +96,9 @@
   .abx-js .abx-r{opacity:1;translate:none;transition:none}
   .abx-ph img,.abx-cta .btn,.abx-cta .btn span{transition:none}
 }
+
+.abx-links{display:flex;flex-wrap:wrap;gap:0 1.35rem;margin:.6rem 0 0;padding:0}
+.abx-links a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;font-size:.875rem;letter-spacing:.02em;color:var(--muted);text-decoration:none;transition:color .3s var(--ease)}
+.abx-links a span{font-size:.8em;transition:transform .3s var(--ease)}
+@media(hover:hover){.abx-links a:hover{color:var(--ink)}.abx-links a:hover span{transform:translate(2px,-2px)}}
+@media(prefers-reduced-motion:reduce){.abx-links a,.abx-links a span{transition:none}}

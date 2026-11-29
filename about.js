@@ -65,3 +65,12 @@
     sync();
   }
 })();
+
+/* About links: use the addresses from config.js, and hide any that are empty */
+(function () {
+  if (typeof CFG === "undefined") return;
+  [].forEach.call(document.querySelectorAll(".abx-links a[data-k]"), function (a) {
+    var v = CFG[a.getAttribute("data-k")];
+    if (v) a.href = v; else a.hidden = true;
+  });
+})();
