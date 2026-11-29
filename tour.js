@@ -1,13 +1,24 @@
-/* Welcome tour (home page only): a "Marcus" pointer flies in, greets first-time visitors, then moves
+/* Welcome tour (home page only): a "Marcus" pointer flies in, greets visitors, then moves
    by itself through 5 stops in the hero and the sidebar, typing a short line at each one.
    Nothing is dimmed or locked: the page stays usable, and as soon as the visitor clicks, taps,
    scrolls or presses a key, Marcus leaves. He only points; he never opens a page or sends anything.
+   It plays by itself each time the website is opened or refreshed, but not when someone comes back
+   to the home page from another page of the site.
    Replay: the button beside the theme button, or add  ?tour  to the end of the address.
+   To change the speed, edit SPEED below.
    To change the words or the stops, edit GREETING and STOPS below. Prices are typed here, so
    update them if the Pricing page changes. */
 (function () {
   "use strict";
-  var KEY = "mwsTour";
+  /* all times are in milliseconds: smaller = faster */
+  var SPEED = {
+    start: 700,        /* delay after the page opens */
+    move: 600,         /* time to glide to the next item (keep in step with .tr-cur in tour.css) */
+    letter: 18,        /* per typed letter */
+    pause: 80,         /* after punctuation */
+    read: 700,         /* minimum reading time once a line is typed... */
+    readLetter: 18     /* ...plus this much per letter */
+  };
 
   /* the film counts come from films.js, so they stay correct when you add films */
   function count(re, one, many) {
@@ -31,9 +42,13 @@
       drawerMode = matchMedia("(max-width:1023.98px)"),   /* same breakpoint as sidebar.css */
       ACTIONS = ["pointerdown", "touchstart", "wheel", "keydown"];
 
-  /* ---------- who sees it: first visit only ---------- */
-  function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }  /* can't remember = don't auto-start */
-  function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+  /* true when the website is being opened or refreshed; false for Back/Forward or moving between its pages */
+  function freshOpen() {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type === "back_forward") return false;
+    if (nav && nav.type === "reload") return true;
+    try { return !D.referrer || new URL(D.referrer).origin !== location.origin; } catch (e) { return true; }
+  }
 
   if (!D.getElementById("hero")) return;
 
@@ -63,14 +78,14 @@
     });
   })();
 
-  /* ---------- auto-start: first visit only ---------- */
+  /* ---------- auto-start ---------- */
   function whenVisible(fn) {
     if (D.prerendering) { D.addEventListener("prerenderingchange", function () { whenVisible(fn); }, { once: true }); return; }
     if (D.hidden) { D.addEventListener("visibilitychange", function () { whenVisible(fn); }, { once: true }); return; }
     fn();
   }
-  /* not when someone arrives at a specific section, or asks their device for less motion */
-  if (force || (!seen() && !location.hash && !reduce.matches)) whenVisible(function () {
+  /* not when someone arrives at a specific section. With "reduce motion" on, it still plays, without animation. */
+  if (force || (freshOpen() && !location.hash)) whenVisible(function () {
     var busy = false, mark = function () { busy = true; };
     ACTIONS.forEach(function (t) { addEventListener(t, mark, { capture: true, passive: true }); });
     setTimeout(function () {
@@ -79,14 +94,12 @@
       if (stopTour || D.querySelector("dialog[open]") || drawerOpen()) return;
       if (!force && (busy || scrollY > 150)) return;
       start();
-    }, 1400);   /* lets the hero finish its entrance */
+    }, SPEED.start);
   });
 
   function start() {
     var steps = STOPS.filter(function (s) { return D.querySelector(s.at); });
     if (stopTour || !steps.length) return;
-    remember();
-
     var layer = D.createElement("div");
     layer.className = "tr";
     layer.setAttribute("aria-hidden", "true");
@@ -105,7 +118,7 @@
     /* a pause that only counts while the page is on screen */
     function wait(ms) {
       return new Promise(function (ok) {
-        var left = reduce.matches && ms < 1500 ? 30 : ms, prev = performance.now();
+        var left = ms, prev = performance.now();
         requestAnimationFrame(function step(now) {
           if (over) return ok();
           left -= Math.max(0, Math.min(100, now - prev)); prev = now;
@@ -145,9 +158,10 @@
       if (reduce.matches) typed.textContent = text;
       else for (var n = 1; n <= text.length && !over; n++) {
         typed.textContent = text.slice(0, n);
-        await wait(/[.!?:,]/.test(text[n - 1]) ? 170 : 32);
+        await wait(/[.!?:,]/.test(text[n - 1]) ? SPEED.pause : SPEED.letter);
       }
-      await wait(1500 + text.length * 40);          /* time to read it */
+      /* time to read it (longer when the line appears all at once) */
+      await wait(SPEED.read + text.length * SPEED.readLetter * (reduce.matches ? 2 : 1));
     }
 
     function unhover() { if (target) target.classList.remove("tr-hov"); }
@@ -178,12 +192,12 @@
       setText("");
       var r = b.getBoundingClientRect();
       point(r.left + r.width * .6, r.top + r.height * .6);
-      await wait(900);
-      cur.classList.add("tap"); await wait(380); cur.classList.remove("tap");
+      await wait(SPEED.move);
+      cur.classList.add("tap"); await wait(260); cur.classList.remove("tap");
       if (over || drawerOpen() === want) return;
       b.click();
       if (D.activeElement && D.activeElement.blur) D.activeElement.blur();
-      await wait(520);
+      await wait(480);
       if (D.activeElement && D.activeElement !== D.body) D.activeElement.blur();
     }
 
@@ -195,7 +209,7 @@
       cur.classList.add("on");
       setText(GREETING);
       aim();
-      await wait(1000);
+      await wait(SPEED.move);
       await type(GREETING);
 
       for (var n = 0; n < steps.length && !over; n++) {
@@ -217,7 +231,7 @@
         await settle(el);
         if (over) return;
         target = el; aim();
-        await wait(850);
+        await wait(SPEED.move);
         if (over) return;
         el.classList.add("tr-hov");                  /* the item reacts as if hovered */
         await type(text);
