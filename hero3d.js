@@ -20,10 +20,16 @@
   if (lite) { fallback(); return; }
 
   var THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  /* Optional integrity check (SRI). Paste the sha512 hash of the file above, e.g. "sha512-...".
+     If the file ever changes or is tampered with, the browser refuses it and the SVG rings show instead.
+     Get the hash from the file's page on cdnjs.com ("Copy SRI"), or run:
+     curl -s URL | openssl dgst -sha512 -binary | openssl base64 -A   (then add the "sha512-" prefix). Empty = no check. */
+  var THREE_SRI = "";
   function load() {
     if (window.THREE) { start(); return; }
     var s = document.createElement("script");
     s.src = THREE_URL; s.async = true; s.crossOrigin = "anonymous";
+    if (THREE_SRI) s.integrity = THREE_SRI;
     s.onload = start; s.onerror = fallback;
     document.head.appendChild(s);
   }
