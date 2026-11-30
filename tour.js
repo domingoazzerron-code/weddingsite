@@ -2,8 +2,8 @@
    by itself through 5 stops in the hero and the sidebar, typing a short line at each one.
    Nothing is dimmed or locked: the page stays usable, and as soon as the visitor clicks, taps,
    scrolls or presses a key, Marcus leaves. He only points; he never opens a page or sends anything.
-   It plays by itself each time the website is opened or refreshed, but not when someone comes back
-   to the home page from another page of the site.
+   It plays by itself only on a visitor's first visit (remembered in the browser), and never when
+   someone comes back to the home page from another page of the site.
    Replay: the button beside the theme button, or add  ?tour  to the end of the address.
    To change the speed, edit SPEED below.
    To change the words or the stops, edit GREETING and STOPS below. Prices are typed here, so
@@ -85,7 +85,11 @@
     fn();
   }
   /* not when someone arrives at a specific section. With "reduce motion" on, it still plays, without animation. */
-  if (force || (freshOpen() && !location.hash)) whenVisible(function () {
+  /* plays only on a visitor's first visit: remembered in this browser, so refreshing never replays it */
+  var SEEN_KEY = "mws-tour-seen";
+  function seen() { try { return localStorage.getItem(SEEN_KEY) === "1"; } catch (e) { return false; } }
+  function markSeen() { try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {} }
+  if (force || (freshOpen() && !location.hash && !seen())) whenVisible(function () {
     var busy = false, mark = function () { busy = true; };
     ACTIONS.forEach(function (t) { addEventListener(t, mark, { capture: true, passive: true }); });
     setTimeout(function () {
@@ -93,6 +97,7 @@
       /* don't interrupt someone who has already started browsing */
       if (stopTour || D.querySelector("dialog[open]") || drawerOpen()) return;
       if (!force && (busy || scrollY > 150)) return;
+      markSeen();
       start();
     }, SPEED.start);
   });

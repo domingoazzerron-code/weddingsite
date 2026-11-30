@@ -32,7 +32,7 @@
   padding:11.5rem max(1.25rem,3vw) clamp(4rem,12vw,4.5rem)}  /* top padding keeps a clear zone for the rings so the text never climbs into them on small phones */
 .s-in{display:flex;flex-direction:column;align-items:center;width:100%;max-width:34rem}
 @media(min-width:900px){
-  .s-copy{justify-content:center;align-items:flex-start;text-align:left;width:min(42rem,56%);padding:3.5rem 0 3.5rem clamp(1.75rem,5vw,4.5rem)}
+  .s-copy{justify-content:center;align-items:flex-start;text-align:left;width:min(42rem,48%);padding:3.5rem 0 3.5rem clamp(1.75rem,5vw,4.5rem)}
   .s-in{align-items:flex-start;max-width:none}}
 .stage .eyebrow{margin:0 0 1rem;color:var(--st-blush);font-size:.9375rem}
 .stage h1{margin:0;font:300 clamp(2.6rem,1.2rem + 7.4vw,4.75rem)/.98 var(--f-display);letter-spacing:-.04em;color:var(--st-cream);text-shadow:0 2px 28px rgba(0,0,0,.35)}
@@ -42,7 +42,7 @@
 .s-ln+.s-ln{font-style:italic;color:var(--st-blush)}
 .s-lead{margin:1.25rem 0 0;max-width:40ch;color:var(--st-soft);font-size:clamp(1rem,.95rem + .3vw,1.1875rem);line-height:1.6}
 .s-btns{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;width:100%;max-width:22rem;margin-top:1.75rem}
-@media(min-width:520px){.s-btns{flex-direction:row;width:auto;max-width:none}}
+@media(min-width:520px){.s-btns{flex-direction:row;flex-wrap:wrap;width:auto;max-width:none}}
 
 /* buttons: blush pill with a soft pulsing glow, ghost outline */
 .stage .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.8rem 1.8rem;
